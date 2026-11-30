@@ -1,0 +1,6 @@
+@Mafia.Api_HostAddress = http://localhost:5245
+
+GET {{Mafia.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
