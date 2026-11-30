@@ -1,19 +1,17 @@
 export interface AuthResponse {
-  userId: string;
-  displayName: string;
-  avatarUrl: string | null;
   accessToken: string;
-  accessTokenExpiresAt: string;
   refreshToken: string;
-  refreshTokenExpiresAt: string;
+  expiresAtUtc: string;
+  user: UserResponse;
 }
 
-export interface ProfileResponse {
-  userId: string;
-  displayName: string;
-  avatarUrl: string | null;
-  createdAt: string;
+export interface UserResponse {
+  id: string;
+  fullName: string;
+  email: string;
 }
+
+export type ProfileResponse = UserResponse;
 
 export interface RegisterRequest {
   fullName: string;

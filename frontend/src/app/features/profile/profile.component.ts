@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -8,7 +7,7 @@ import { readableApiError } from '../../core/services/api-error.service';
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [DatePipe],
+  imports: [],
   template: `
     <main class="profile-page">
       <header class="profile-header">
@@ -24,14 +23,13 @@ import { readableApiError } from '../../core/services/api-error.service';
         } @else if (profile(); as user) {
           <section class="profile-card">
             <div class="profile-card-top"><div class="avatar-wrap">
-              @if (user.avatarUrl) { <img class="avatar" [src]="user.avatarUrl" alt="Profile avatar"> }
-              @else { <div class="avatar avatar-initials">{{ initials(user.displayName) }}</div> }
+              <div class="avatar avatar-initials">{{ initials(user.fullName) }}</div>
               <span class="online-indicator" aria-label="Account active"></span>
             </div><div class="account-status"><span class="status-dot"></span> ACTIVE ACCOUNT</div></div>
-            <div class="profile-name"><h2>{{ user.displayName }}</h2><p>Welcome to your Northstar account</p></div>
+            <div class="profile-name"><h2>{{ user.fullName }}</h2><p>{{ user.email }}</p></div>
             <div class="profile-divider"></div>
-            <div class="detail-row"><span class="detail-icon">✳</span><div><small>ACCOUNT ID</small><p>{{ user.userId }}</p></div></div>
-            <div class="detail-row"><span class="detail-icon">◷</span><div><small>MEMBER SINCE</small><p>{{ user.createdAt | date:'MMMM d, y' }}</p></div></div>
+            <div class="detail-row"><span class="detail-icon">✳</span><div><small>ACCOUNT ID</small><p>{{ user.id }}</p></div></div>
+            <div class="detail-row"><span class="detail-icon">✉</span><div><small>EMAIL ADDRESS</small><p>{{ user.email }}</p></div></div>
             <div class="profile-card-bottom"><span class="verified-icon">✓</span><span>Your profile is private and secure.</span><span class="bottom-spark">✳</span></div>
           </section>
         } @else {

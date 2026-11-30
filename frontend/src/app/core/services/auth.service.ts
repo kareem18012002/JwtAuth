@@ -47,10 +47,6 @@ export class AuthService {
   }
 
   logout(): void {
-    const refreshToken = this.refreshToken;
-    if (refreshToken) {
-      this.http.post<void>(`${this.authUrl}/logout`, { refreshToken }).subscribe({ error: () => undefined });
-    }
     localStorage.removeItem(ACCESS_TOKEN_KEY);
     localStorage.removeItem(REFRESH_TOKEN_KEY);
     this.hasAccessToken.set(false);
