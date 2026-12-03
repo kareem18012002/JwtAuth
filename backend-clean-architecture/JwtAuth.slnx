@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="JwtAuth.API/JwtAuth.API.csproj" />
+  <Project Path="JwtAuth.Application/JwtAuth.Application.csproj" />
+  <Project Path="JwtAuth.Domain.Tests/JwtAuth.Domain.Tests.csproj" />
+  <Project Path="JwtAuth.Domain/JwtAuth.Domain.csproj" />
+  <Project Path="JwtAuth.Infrastructure/JwtAuth.Infrastructure.csproj" />
+</Solution>

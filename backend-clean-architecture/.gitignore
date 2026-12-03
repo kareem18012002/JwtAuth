@@ -1,0 +1,23 @@
+# User-specific files
+*.user
+*.suo
+
+# Build output
+bin/
+obj/
+
+# Local development secrets
+**/appsettings.Development.json
+**/secrets.json
+
+# Local publish output and generated deployment files
+publish-test/
+**/Properties/PublishProfiles/
+*.tmp
+
+# IIS stdout diagnostics (keep the placeholder so Publish creates the directory)
+JwtAuth.API/logs/*
+!JwtAuth.API/logs/.gitkeep
+
+# IDE files
+.vs/
